@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Module 5 – Art & Culture Adventure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #121212;
+      color: #e0e0e0;
+      line-height: 1.6;
+      padding: 10px;
+    }
+
+    .light {
+      background: #f8f9fa;
+      color: #121212;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 12px;
+      background: #1e1e1e;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .light .container {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1, h2, h3 {
+      color: #7b2cbf;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background: #00e0ff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00b8d4;
+    }
+
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+
+    .menu {
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #333;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #7b2cbf;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .quiz {
+      display: none;
+    }
+
+    .question {
+      margin: 20px 0;
+      padding: 15px;
+      background: #2d2d2d;
+      border-radius: 8px;
+    }
+
+    .light .question {
+      background: #f0f0f0;
+      color: #121212;
+    }
+
+    .options {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    .options li {
+      margin: 10px 0;
+    }
+
+    .options button {
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      background: #333;
+      color: white;
+    }
+
+    .light .options button {
+      background: #ddd;
+      color: #121212;
+    }
+
+    .feedback {
+      margin: 15px 0;
+      font-weight: bold;
+      color: #00e0ff;
+    }
+
+    .final-screen {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .score {
+      font-size: 1.3rem;
+      margin: 20px 0;
+    }
+
+    .dict {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #333;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeBtn">🌙 Темная тема</button>
+
+  <div class="container">
+    <h1>Module 5 – Art & Culture Adventure</h1>
+    <p class="subtitle">Выучи все слова. Одна игра на каждый полумодуль.</p>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="menu" id="menu">
+      <h2>Выбери модуль</h2>
+      <button data-module="5a">5a: Art & Artists</button>
+      <button data-module="voc">Vocabulary: Types of Art</button>
+      <button data-module="5b">5b: Music & Taste</button>
+      <button data-module="5c">5c: Talent & Success</button>
+      <button data-module="5d">5d: Films & Stories</button>
+      <button data-module="5e">5e: Reviews & Opinions</button>
+      <button data-module="5f">5f: Theatre & Performance</button>
+      <button data-module="culture">Culture Corner 5</button>
+      <button data-module="literature">Literature: Across the Curriculum</button>
+      <button id="dictBtn">📖 Словарь</button>
+    </div>
+
+    <!-- Все квизы -->
+    <div id="quiz-5a" class="quiz">
+      <h2>5a: Art & Artists</h2>
+      <div id="q5a"></div>
+    </div>
+
+    <div id="quiz-voc" class="quiz">
+      <h2>Vocabulary: Types of Art</h2>
+      <div id="qvoc"></div>
+    </div>
+
+    <div id="quiz-5b" class="quiz">
+      <h2>5b: Music & Taste</h2>
+      <div id="q5b"></div>
+    </div>
+
+    <div id="quiz-5c" class="quiz">
+      <h2>5c: Talent & Success</h2>
+      <div id="q5c"></div>
+    </div>
+
+    <div id="quiz-5d" class="quiz">
+      <h2>5d: Films & Stories</h2>
+      <div id="q5d"></div>
+    </div>
+
+    <div id="quiz-5e" class="quiz">
+      <h2>5e: Reviews & Opinions</h2>
+      <div id="q5e"></div>
+    </div>
+
+    <div id="quiz-5f" class="quiz">
+      <h2>5f: Theatre & Performance</h2>
+      <div id="q5f"></div>
+    </div>
+
+    <div id="quiz-culture" class="quiz">
+      <h2>Culture Corner 5</h2>
+      <div id="qculture"></div>
+    </div>
+
+    <div id="quiz-literature" class="quiz">
+      <h2>Literature: Across the Curriculum</h2>
+      <div id="qliterature"></div>
+    </div>
+
+    <div id="dictionary" class="quiz">
+      <h2>📖 Словарь всех слов</h2>
+      <div id="dict-content"></div>
+      <button id="backBtn">Назад</button>
+    </div>
+  </div>
+
+  <script>
+    // Все слова Module 5
+    const words = {
+      "5a": [
+        { word: "ability", translation: "возможность" },
+        { word: "add value (to)", translation: "увеличить стоимость" },
+        { word: "animal behaviourist", translation: "ветеринар-бихевиорист" },
+        { word: "art", translation: "искусство" },
+        { word: "artist", translation: "художник, мастер" },
+        { word: "artistic creativity", translation: "художественное творчество" },
+        { word: "auction", translation: "аукцион" },
+        { word: "award", translation: "награда, приз" },
+        { word: "breathing", translation: "дыхание" },
+        { word: "brush", translation: "кисть" },
+        { word: "carve", translation: "вырезать (в камне или дереве)" },
+        { word: "childish", translation: "ребяческий, детский" },
+        { word: "city council", translation: "городской совет" },
+        { word: "collect", translation: "получать, забирать" },
+        { word: "consider", translation: "считать" },
+        { word: "create", translation: "создавать" },
+        { word: "creative", translation: "творческий" },
+        { word: "creator", translation: "создатель" },
+        { word: "desire", translation: "сильное желание" },
+        { word: "drawing", translation: "рисунок" },
+        { word: "encourage", translation: "побуждать" },
+        { word: "exclude", translation: "исключать" },
+        { word: "exhibition", translation: "выставка" },
+        { word: "eyelash", translation: "ресница" },
+        { word: "fan", translation: "фанат" },
+        { word: "fetch", translation: "выручать (о деньгах), зарабатывать" },
+        { word: "graffiti", translation: "граффити, настенный рисунок" },
+        { word: "grain", translation: "зерно" },
+        { word: "guest", translation: "гость" },
+        { word: "heartbeat", translation: "сердцебиение" },
+        { word: "hold", translation: "проводить (мероприятие)" },
+        { word: "host", translation: "вести теле-, радиопрограмму" },
+        { word: "huge", translation: "огромный" },
+        { word: "human", translation: "человеческий" },
+        { word: "identity", translation: "имя" },
+        { word: "impress", translation: "впечатлять" },
+        { word: "include", translation: "включать" },
+        { word: "irresponsible", translation: "безответственный" },
+        { word: "learning difficulties", translation: "необучаемость" },
+        { word: "materials", translation: "материалы" },
+        { word: "miniature sculpture", translation: "миниатюрная скульптура" },
+        { word: "needle", translation: "игла" },
+        { word: "opponent", translation: "оппонент, противник" },
+        { word: "own", translation: "владеть" },
+        { word: "owner", translation: "владелец" },
+        { word: "painting", translation: "картина" },
+        { word: "patiently", translation: "терпеливо" },
+        { word: "pinhead", translation: "головка булавки" },
+        { word: "popular", translation: "популярный" },
+        { word: "private property", translation: "частная собственность" },
+        { word: "produce", translation: "производить, изготавливать" },
+        { word: "remain anonymous", translation: "оставаться неизвестным" },
+        { word: "remove", translation: "забирать" },
+        { word: "significant", translation: "важный" },
+        { word: "stay perfectly still", translation: "замирать" },
+        { word: "success", translation: "успех" },
+        { word: "take a look (at)", translation: "посмотреть" },
+        { word: "the public", translation: "публика" },
+        { word: "tiny", translation: "крошечный" },
+        { word: "toothpick", translation: "зубочистка" },
+        { word: "turn up", translation: "появляться" },
+        { word: "ugly", translation: "безобразный, уродливый" },
+        { word: "unbelievable", translation: "невероятный" },
+        { word: "valuable", translation: "ценный" },
+        { word: "valueless", translation: "ничего не стоящий" },
+        { word: "vandalism", translation: "вандализм" },
+        { word: "view", translation: "смотреть" },
+        { word: "warehouse", translation: "склад" },
+        { word: "well-known", translation: "известный" }
+      ],
+      "voc": [
+        { word: "architect", translation: "архитектор" },
+        { word: "benefit", translation: "помогать, приносить пользу" },
+        { word: "chisel", translation: "стамеска, долото" },
+        { word: "clay", translation: "глина" },
+        { word: "colour in", translation: "раскрашивать" },
+        { word: "costume", translation: "костюм" },
+        { word: "crayon", translation: "пастель" },
+        { word: "design", translation: "создавать дизайн" },
+        { word: "drawing", translation: "рисование" },
+        { word: "easel", translation: "мольберт" },
+        { word: "kiln", translation: "печь для обжига" },
+        { word: "landscape", translation: "ландшафт" },
+        { word: "local", translation: "местный" },
+        { word: "model making", translation: "моделирование" },
+        { word: "oil paint", translation: "масляная краска" },
+        { word: "outline", translation: "эскиз" },
+        { word: "paint", translation: "рисовать краской" },
+        { word: "paintbrush", translation: "кисть" },
+        { word: "painting", translation: "рисование" },
+        { word: "performance", translation: "представление" },
+        { word: "photography", translation: "фотография (хобби)" },
+        { word: "portrait", translation: "портрет" },
+        { word: "portray", translation: "изображать" },
+        { word: "potter's wheel", translation: "гончарный круг" },
+        { word: "pottery", translation: "керамические изделия" },
+        { word: "sculpture", translation: "скульптура" },
+        { word: "set", translation: "декорации" },
+        { word: "sketch", translation: "набросок" },
+        { word: "spidergram", translation: "схема" },
+        { word: "spray painting", translation: "рисовать аэрозолем" },
+        { word: "stage", translation: "сцена" },
+        { word: "subject", translation: "сюжет" },
+        { word: "tripod", translation: "штатив" },
+        { word: "watercolour", translation: "акварель" }
+      ],
+      "5b": [
+        { word: "affect", translation: "влиять" },
+        { word: "arrangement", translation: "приготовление" },
+        { word: "be keen on", translation: "любить что-либо" },
+        { word: "broad", translation: "широкий" },
+        { word: "content", translation: "содержание" },
+        { word: "cool", translation: "клевый, крутой" },
+        { word: "count sb in", translation: "брать с собой" },
+        { word: "extract", translation: "отрывок" },
+        { word: "fancy", translation: "нравиться" },
+        { word: "funky", translation: "классный" },
+        { word: "hum", translation: "напевать" },
+        { word: "line", translation: "строчка" },
+        { word: "melody", translation: "мелодия" },
+        { word: "musical instrument", translation: "музыкальный инструмент" },
+        { word: "practice", translation: "тренировка" },
+        { word: "preference", translation: "предпочтение" },
+        { word: "sing", translation: "петь" },
+        { word: "soap opera", translation: "мыльная опера" },
+        { word: "taste", translation: "вкус" },
+        { word: "theme tune", translation: "главная музыкальная тема" },
+        { word: "training", translation: "тренировка" },
+        { word: "turn down", translation: "уменьшать звук" },
+        { word: "turn off", translation: "выключать" },
+        { word: "verse", translation: "строфа" }
+      ],
+      "5c": [
+        { word: "accurately", translation: "внимательно" },
+        { word: "by far", translation: "намного" },
+        { word: "can afford", translation: "позволить себе" },
+        { word: "child prodigy", translation: "одаренный ребенок" },
+        { word: "compile", translation: "составлять" },
+        { word: "composer", translation: "композитор" },
+        { word: "composition", translation: "музыкальная композиция" },
+        { word: "decrease", translation: "уменьшать(ся)" },
+        { word: "equal", translation: "одинаковый" },
+        { word: "gallery", translation: "галерея" },
+        { word: "go out", translation: "гаснуть" },
+        { word: "hardworking", translation: "работающий не покладая рук" },
+        { word: "improve", translation: "улучшать(ся)" },
+        { word: "increase", translation: "увеличивать(ся)" },
+        { word: "leading", translation: "ведущий" },
+        { word: "opera house", translation: "оперный театр" },
+        { word: "output", translation: "музыкальные произведения" },
+        { word: "patient", translation: "терпеливый" },
+        { word: "quiz", translation: "викторина" },
+        { word: "repertoire", translation: "репертуар" },
+        { word: "sell out", translation: "распродавать" },
+        { word: "slippery", translation: "скользкий" },
+        { word: "talented", translation: "талантливый" },
+        { word: "thrilled", translation: "взволнованный" },
+        { word: "unfair", translation: "нечестный" }
+      ],
+      "5d": [
+        { word: "acting", translation: "играть роль" },
+        { word: "action film", translation: "боевик" },
+        { word: "action-packed", translation: "насыщенный действием" },
+        { word: "all-star", translation: "состоящий из звезд" },
+        { word: "audience", translation: "зрители" },
+        { word: "box office", translation: "билетная касса" },
+        { word: "cast", translation: "распределение ролей" },
+        { word: "coincidence", translation: "совпадение" },
+        { word: "colourful", translation: "разноцветный" },
+        { word: "consequence", translation: "последствие" },
+        { word: "exchange", translation: "обмениваться" },
+        { word: "focus", translation: "сосредоточиваться" },
+        { word: "graphics", translation: "компьютерная графика" },
+        { word: "ignore", translation: "игнорировать" },
+        { word: "kidnapper", translation: "похититель" },
+        { word: "last", translation: "длиться" },
+        { word: "look forward to", translation: "ждать с нетерпением" },
+        { word: "low-budget", translation: "малобюджетный" },
+        { word: "massive", translation: "массивный" },
+        { word: "nickname", translation: "прозвище" },
+        { word: "perform", translation: "выступать" },
+        { word: "plenty (of)", translation: "много" },
+        { word: "plot", translation: "сюжет" },
+        { word: "predictable", translation: "предсказуемый" },
+        { word: "presentation", translation: "презентация" },
+        { word: "relationship", translation: "отношения" },
+        { word: "scene", translation: "сцена" },
+        { word: "scenery", translation: "декорации" },
+        { word: "science fiction", translation: "научная фантастика" },
+        { word: "set", translation: "съемочная площадка" },
+        { word: "shoot", translation: "снимать фильм" },
+        { word: "special effects", translation: "спецэффекты" },
+        { word: "star", translation: "звезда" },
+        { word: "storyline", translation: "сюжет" },
+        { word: "stunt", translation: "каскадерский трюк" },
+        { word: "takeaway", translation: "готовая еда" },
+        { word: "tale", translation: "история" },
+        { word: "twist", translation: "неожиданный поворот" },
+        { word: "villain", translation: "отрицательный герой" },
+        { word: "waxwork", translation: "восковая фигура" }
+      ],
+      "5e": [
+        { word: "all in all", translation: "в общем и целом" },
+        { word: "author", translation: "автор" },
+        { word: "background", translation: "подоплека" },
+        { word: "character", translation: "герой" },
+        { word: "comment", translation: "мнение" },
+        { word: "consist of", translation: "состоять из" },
+        { word: "director", translation: "режиссер" },
+        { word: "disappointing", translation: "разочаровывающий" },
+        { word: "dull", translation: "скучный" },
+        { word: "evil", translation: "злой, зло" },
+        { word: "evil genius", translation: "злой гений" },
+        { word: "exciting", translation: "захватывающий" },
+        { word: "fairy", translation: "фея" },
+        { word: "fairy tale", translation: "сказка" },
+        { word: "fantasy", translation: "фэнтези" },
+        { word: "fast-paced", translation: "быстро развивающийся" },
+        { word: "intriguing", translation: "интригующий" },
+        { word: "irritating", translation: "раздражающий" },
+        { word: "kidnap", translation: "похищать" },
+        { word: "likeable", translation: "приятный" },
+        { word: "main", translation: "главный" },
+        { word: "precise", translation: "точный" },
+        { word: "recommendation", translation: "рекомендация" },
+        { word: "rescue", translation: "спасать" },
+        { word: "review", translation: "отзыв" },
+        { word: "satisfying", translation: "удовлетворительный" },
+        { word: "senior officer", translation: "старший офицер" },
+        { word: "shallow", translation: "поверхностный" },
+        { word: "slow-paced", translation: "медленно развивающийся" },
+        { word: "summary", translation: "резюме" },
+        { word: "surprising", translation: "неожиданный" },
+        { word: "theme", translation: "основная идея" },
+        { word: "unexpected", translation: "неожиданный" },
+        { word: "unimaginative", translation: "без воображения" },
+        { word: "upside down", translation: "вверх ногами" },
+        { word: "variety", translation: "разнообразие" },
+        { word: "versus", translation: "против" },
+        { word: "well-developed", translation: "хорошо сформированный" }
+      ],
+      "5f": [
+        { word: "act", translation: "акт (в пьесе)" },
+        { word: "arrange", translation: "расставлять" },
+        { word: "by accident", translation: "случайно" },
+        { word: "charge", translation: "запрашивать цену" },
+        { word: "estimate", translation: "оценивать" },
+        { word: "exhibit", translation: "экспонат" },
+        { word: "exhibition", translation: "выставка" },
+        { word: "knock down", translation: "сбивать с ног" },
+        { word: "play", translation: "играть роль" },
+        { word: "rehearsal", translation: "репетиция" },
+        { word: "rehearse", translation: "репетировать" },
+        { word: "scenery", translation: "декорации" },
+        { word: "sequence", translation: "последовательность" },
+        { word: "situated", translation: "расположенный" },
+        { word: "take a photograph", translation: "делать снимок" }
+      ],
+      "culture": [
+        { word: "bloody", translation: "кровавый" },
+        { word: "burn down", translation: "сжигать" },
+        { word: "comedy", translation: "комедия" },
+        { word: "common", translation: "простой (люд)" },
+        { word: "deception", translation: "обман" },
+        { word: "destiny", translation: "судьба" },
+        { word: "disguise", translation: "маскироваться" },
+        { word: "fate", translation: "судьба" },
+        { word: "fee", translation: "вознаграждение" },
+        { word: "flesh", translation: "плоть" },
+        { word: "history", translation: "историческая пьеса" },
+        { word: "hold", translation: "вмещать" },
+        { word: "merchant", translation: "купец" },
+        { word: "mistake", translation: "ошибаться" },
+        { word: "mix-up", translation: "путаница" },
+        { word: "moneylender", translation: "ростовщик" },
+        { word: "pay back", translation: "отдавать долг" },
+        { word: "playwright", translation: "драматург" },
+        { word: "poet", translation: "поэт" },
+        { word: "pound", translation: "фунт (вес)" },
+        { word: "reflect", translation: "показывать" },
+        { word: "reign", translation: "правление" },
+        { word: "replica", translation: "точная копия" },
+        { word: "revenge", translation: "месть" },
+        { word: "roof", translation: "крыша" },
+        { word: "rule", translation: "править" },
+        { word: "trader", translation: "торговец" },
+        { word: "tragedy", translation: "трагедия" }
+      ],
+      "literature": [
+        { word: "authorise", translation: "разрешать" },
+        { word: "award", translation: "награждать" },
+        { word: "change your mind", translation: "передумать" },
+        { word: "chest", translation: "грудь" },
+        { word: "confiscate", translation: "конфисковать" },
+        { word: "contract", translation: "договор" },
+        { word: "court", translation: "суд" },
+        { word: "emotion", translation: "эмоция" },
+        { word: "exchange", translation: "обменяться фразами" },
+        { word: "expert", translation: "эксперт" },
+        { word: "extract", translation: "отрывок" },
+        { word: "fair", translation: "честный" },
+        { word: "fraction", translation: "часть" },
+        { word: "get engaged", translation: "объявить о помолвке" },
+        { word: "heiress", translation: "наследница" },
+        { word: "inherit", translation: "наследовать" },
+        { word: "judge", translation: "судья" },
+        { word: "judgement", translation: "решение суда" },
+        { word: "justice", translation: "справедливость" },
+        { word: "legal", translation: "законный, судебный" },
+        { word: "loan", translation: "ссуда" },
+        { word: "morally", translation: "морально" },
+        { word: "ounce", translation: "унция" },
+        { word: "penalty", translation: "наказание" },
+        { word: "possessions", translation: "имущество" },
+        { word: "praise", translation: "восхвалять" },
+        { word: "quote", translation: "цитата" },
+        { word: "rest assured", translation: "не волнуйся" },
+        { word: "righteous", translation: "справедливый" },
+        { word: "rush", translation: "торопиться" },
+        { word: "scale", translation: "весы" },
+        { word: "seize", translation: "конфисковывать" },
+        { word: "sentence", translation: "приговор" },
+        { word: "spill", translation: "проливать" },
+        { word: "take part (in)", translation: "участвовать" },
+        { word: "trade", translation: "торговля" },
+        { word: "trial", translation: "суд" },
+        { word: "upright", translation: "честный" },
+        { word: "warning", translation: "предупреждение" },
+        { word: "wise", translation: "мудрый" }
+      ]
+    };
+
+    // Общее количество слов
+    const totalWords = Object.values(words).flat().length;
+    let mastered = 0;
+
+    // Элементы
+    const menu = document.getElementById("menu");
+    const quizzes = document.querySelectorAll(".quiz");
+    const dict = document.getElementById("dictionary");
+    const progressFill = document.getElementById("progressFill");
+    const themeBtn = document.getElementById("themeBtn");
+
+    // Показать квиз
+    function showQuiz(module) {
+      menu.style.display = "none";
+      dict.style.display = "none";
+      quizzes.forEach(q => q.style.display = "none");
+      document.getElementById(`quiz-${module}`).style.display = "block";
+      startQuiz(module);
+    }
+
+    // Запуск квиза
+    function startQuiz(module) {
+      const container = document.getElementById(`q${module.replace('-', '')}`);
+      const wordList = [...words[module]];
+      let current = 0;
+      let score = 0;
+
+      function showQuestion() {
+        if (current >= wordList.length) {
+          showFinalScreen();
+          return;
+        }
+
+        const item = wordList[current];
+        container.innerHTML = "";
+
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "question";
+
+        const questionText = document.createElement("p");
+        questionText.innerText = `Как переводится слово: "${item.word}"?`;
+
+        const options = document.createElement("ul");
+        options.className = "options";
+
+        const allTranslations = words[module].map(w => w.translation);
+        const wrong = allTranslations
+          .filter(t => t !== item.translation)
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 3);
+
+        const choices = [item.translation, ...wrong].sort(() => 0.5 - Math.random());
+
+        choices.forEach(choice => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.innerText = choice;
+          btn.onclick = () => {
+            if (choice === item.translation) {
+              score++;
+              mastered++;
+              updateProgress();
+            }
+            setTimeout(() => {
+              current++;
+              showQuestion();
+            }, 500);
+          };
+          li.appendChild(btn);
+          options.appendChild(li);
+        });
+
+        questionDiv.appendChild(questionText);
+        questionDiv.appendChild(options);
+        container.appendChild(questionDiv);
+      }
+
+      function showFinalScreen() {
+        container.innerHTML = `
+          <div class="final-screen">
+            <h3>Модуль завершён!</h3>
+            <p class="score">Правильно: ${score} из ${wordList.length}</p>
+            <button onclick="location.reload()">В меню</button>
+          </div>
+        `;
+      }
+
+      showQuestion();
+    }
+
+    // Обновить прогресс
+    function updateProgress() {
+      const percent = (mastered / totalWords) * 100;
+      progressFill.style.width = percent + "%";
+    }
+
+    // Показать словарь
+    function showDictionary() {
+      menu.style.display = "none";
+      quizzes.forEach(q => q.style.display = "none");
+      dict.style.display = "block";
+      const content = document.getElementById("dict-content");
+      content.innerHTML = "";
+
+      Object.keys(words).forEach(key => {
+        const h = document.createElement("h3");
+        h.innerText = key === "voc" ? "Types of Art" : key.toUpperCase();
+        content.appendChild(h);
+
+        const ul = document.createElement("ul");
+        words[key].forEach(w => {
+          const li = document.createElement("li");
+          li.innerText = `${w.word} — ${w.translation}`;
+          ul.appendChild(li);
+        });
+        content.appendChild(ul);
+      });
+    }
+
+    // Тема
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeBtn.innerText = document.body.classList.contains("light") ? "☀️ Светлая" : "🌙 Темная";
+    });
+
+    // Клик по кнопкам
+    document.querySelectorAll("[data-module]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        showQuiz(btn.dataset.module);
+      });
+    });
+
+    document.getElementById("dictBtn").addEventListener("click", showDictionary);
+    document.getElementById("backBtn").addEventListener("click", () => {
+      dict.style.display = "none";
+      menu.style.display = "block";
+    });
+
+    // Инициализация
+    updateProgress();
+  </script>
+</body>
+</html>
